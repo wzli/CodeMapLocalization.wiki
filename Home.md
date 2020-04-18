@@ -7,6 +7,9 @@ Code Map Localization is an indoor 2D localization system that decodes floor pri
 - ROS2 interface
 - Python binding
 
+![code_map_sim.png](https://github.com/wzli/CodeMapLocalization/wiki/images/code_map_sim.png)
+*Simulation Pipeline Example*
+
 ## Use cases
 Although many applications exist, the primary objective is to provide a reliable and extremely low-cost localization system for large fleets of autonomous indoor ground vehicles, as other existing systems usually become prohibitively expensive as the coverage area and fleet size scales up.
 
