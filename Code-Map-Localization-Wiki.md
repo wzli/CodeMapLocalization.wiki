@@ -1,4 +1,4 @@
-Code Map Localization is an indoor 2D localization system that decodes floor printed binary patterns to achieve robust and accurate global positioning. The algorithm is designed to run in real-time under tight resource constraints (ie embedded micro-controllers), and works with image sensors as low as 20x20 pixels in resolution.
+Code Map Localization is an indoor 2D localization system that decodes floor printed binary patterns to achieve robust and accurate global positioning. The algorithm is designed to run in real-time under tight resource constraints (IE embedded micro-controllers), and works with image sensors as low as 20x20 pixels in resolution.
 
 ### Currently supports:
 - USB cameras
@@ -36,10 +36,13 @@ See [Comparing Indoor Localization Systems](https://github.com/wzli/CodeMapLocal
   - Mostly dependent on camera configuration, image may be too smeared to decode at some movement threshold, especially for rolling shutter.
   - Visual odometry requires some overlap between successive frames, which decreases with movement speed.
 
+## How it works
+see implementation details
+
 ## Frequently Asked Questions
 
 ### How large of an area can the system cover?
-Coverage area depends on block size of the code used, which is configurable according to camera sensor quality and image processing resources. For reference, currently a block of 20x20 bits (containing up to ~20% random bit errors) can decode about 50,000 positions per axis, which translates to 50m by 50m if every bit is printed at 1mm (ie millimeter accuracy)
+Coverage area depends on block size of the code used, which is configurable according to camera sensor quality and image processing resources. For reference, currently a block of 20x20 bits (containing up to ~20% random bit errors) can decode about 50,000 positions per axis, which translates to 50m by 50m if every bit is printed at 1mm (IE millimeter accuracy)
 
 ### What makes this better than similar systems/algorithms that already exist?
 1. It is free and open-source.
@@ -48,11 +51,15 @@ Coverage area depends on block size of the code used, which is configurable acco
 4. The core algorithm is portable to different systems, currently supporting simulation, usb camera, and embedded platforms. 
 5. The binary code sequence embeds both position and direction data, which allows global heading/orientation to be decoded along with x and y position coordinates.
 
-### How does it work?
-See wiki on implementation details.
+### How is this different from putting QR codes on the floor?
+1. Each QR code occupies a distinct non-overlapping area. Code Map is a continuous positioning pattern where every sliding window block of bits decode to a unique position. This allows for much higher resolution in position.
+2. QR codes have dedicated locator patterns in the corners to distinguish itself within an image. Code Map assumes the majority of the image is the code and only ignores sections that fail to decode.
+3. Code Map was designed to be decoded many times per second (IE 50Hz) on a micro-controller. Hence the image processing pipeline is optimized to extract codes with very low image resolution requirements.
+4. QR codes use Reed-Solomon for error correction, Code map uses XOR binary matrix factorization (which is much more lightweight but is specific to extracting 1D vectors from 2D blocks).
 
 ### How far does the camera have to be from the floor pattern?
 It depends on how large the floor pattern is printed and the lens configuration of the image sensor. Ideally the length of 1 bit in the floor pattern should be projected onto 1.5 to 3 pixels on the sensor. For a crude reference, if the pattern is printed at 1mm resolution, the camera distance should be between 10cm - 20cm for a typical 60 degree FOV webcam.
 
 ### Does the camera have to point perpendicular to the floor?
 The short answer is YES. This is a choice by design because estimating and undoing image perspective distortions every frame in software requires higher computation and image resolution, which is not worth the trade-off considering micro-controller resources and the primary use case of fixed mounting a floor pointed camera for 2D navigation. However, usually there is some leeway virtue of bit error correction mechanisms and code redundancy across the frame.
+See [Perspective and Homography](https://github.com/wzli/CodeMapLocalization/wiki/Perspective-and-Homography) for details.
