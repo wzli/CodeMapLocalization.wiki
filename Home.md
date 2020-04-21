@@ -11,7 +11,7 @@ Code Map Localization is an indoor 2D localization system that decodes floor pri
 *Simulation Pipeline Example*
 
 ## Use cases
-Although many applications exist, the primary objective is to provide a reliable and extremely low-cost localization system for large fleets of autonomous indoor ground vehicles, as other existing systems usually become prohibitively expensive as the coverage area and fleet size scales up.
+Although many applications exist, the primary objective is to provide a reliable and extremely low-cost localization system for large fleets of autonomous indoor ground vehicles, since other existing systems usually become prohibitively expensive as the coverage area and fleet size scales up.
 
 ### Case Examples:
 - For research purposes, it is often required to collect real-time “ground truth” localization data for mobile robots to evaluate various control and estimation algorithms.
