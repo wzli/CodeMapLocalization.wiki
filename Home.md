@@ -36,6 +36,7 @@ See [Comparing Indoor Localization Systems](https://github.com/wzli/CodeMapLocal
 - 2D only.
 - Requires floor printed positioning pattern.
 - Loses localization during high-speed motion.
+  - Can be compensated via printing the pattern larger, and viewing from longer distance, with the trade-off of less positioning resolution.
   - Mostly dependent on camera configuration, image may be too smeared to decode at some movement threshold, especially for rolling shutter.
   - Visual odometry requires some overlap between successive frames, which decreases with movement speed.
 
