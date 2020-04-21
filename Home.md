@@ -51,7 +51,7 @@ Coverage area depends on block size of the code used, which is configurable acco
 ### What makes this better than similar systems/algorithms that already exist?
 1. It is free and open-source.
 2. It is a complete localization system that works out of the box.
-3. It is designed for practical application, to run in real-time on common low cost hardware with meager resources. 
+3. It is designed for practical application, to run in real-time on common low-cost hardware with meager resources. 
 4. The core algorithm is portable to different systems, currently supporting simulation, usb camera, and embedded platforms. 
 5. The binary code sequence embeds both position and direction data, which allows global heading/orientation to be decoded along with x and y position coordinates.
 
@@ -62,7 +62,7 @@ Coverage area depends on block size of the code used, which is configurable acco
 4. QR codes use Reed-Solomon for error correction, Code map uses XOR binary matrix factorization (which is much more lightweight but is specific to extracting 1D vectors from 2D blocks).
 
 ### How far does the camera have to be from the floor pattern?
-It depends on how large the floor pattern is printed and the lens configuration of the image sensor. Ideally the length of 1 bit in the floor pattern should be projected onto 1.5 to 3 pixels on the sensor. For a crude reference, if the pattern is printed at 1mm resolution, the camera distance should be between 4cm - 7cm for a typical 60 degree FOV webcam.
+It depends on how large the floor pattern is printed and the lens configuration of the image sensor. Ideally the length of 1 bit in the floor pattern should be projected onto 1.5 to 3 pixels in the image. For a crude reference, if the pattern is printed at 1mm resolution, the camera distance should be between 4cm - 7cm for a typical 60 degree FOV webcam.
 
 ### Does the camera have to point perpendicular to the floor?
 The short answer is YES. This is a choice by design because estimating and undoing image perspective distortions every frame in software requires higher computation and image resolution, which is not worth the trade-off considering micro-controller resources and the primary use case of fixed mounting a floor pointed camera for 2D navigation. However, usually there is some leeway virtue of bit error correction mechanisms and code redundancy across the frame.
