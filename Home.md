@@ -48,7 +48,7 @@ see implementation details
 ### How large of an area can the system cover?
 Coverage area depends on block size of the code used, which is configurable according to camera sensor quality and image processing resources. For reference, currently a block of 20x20 bits (containing up to ~20% random bit errors) can decode about 50,000 positions per axis, which translates to 50m by 50m if every bit is printed at 1mm (IE millimeter accuracy)
 
-### What makes this better than similar systems/algorithms that already exist?
+### What makes this better than similar visual pattern based systems/algorithms that already exist?
 1. It is free and open-source.
 2. It is a complete localization system that works out of the box.
 3. It is designed for practical application, to run in real-time on common low-cost hardware with meager resources. 
