@@ -33,7 +33,7 @@ See [Comparing Indoor Localization Systems](https://github.com/wzli/CodeMapLocal
 - Can use and share existing imaging systems without requiring dedicated hardware. (Any floor pointing camera)
 
 ### Drawbacks:
-- 2D only.
+- 2D (x, y, theta) only.
 - Requires floor printed positioning pattern.
 - Loses localization during high-speed motion.
   - Can be compensated via printing the pattern larger, and viewing from longer distance, with the trade-off of less positioning resolution.
