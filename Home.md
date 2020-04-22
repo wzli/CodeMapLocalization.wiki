@@ -7,9 +7,6 @@ Code Map Localization is an indoor 2D localization system that decodes floor pri
 - ROS2 interface
 - Python binding
 
-![code_map_sim.png](https://github.com/wzli/CodeMapLocalization/wiki/images/code_map_sim.png)
-*Simulation Pipeline Example*
-
 ## Use cases
 Although many applications exist, the primary objective is to provide a reliable and extremely low-cost localization system for large fleets of autonomous indoor ground vehicles, since other existing systems usually become prohibitively expensive as the coverage area and fleet size scales up.
 
@@ -41,7 +38,24 @@ See [Comparing Indoor Localization Systems](https://github.com/wzli/CodeMapLocal
   - Visual odometry requires some overlap between successive frames, which decreases with movement speed.
 
 ## How it works
-see implementation details
+See implementation details, in brief:
+#### Code Sequence Generation
+1. Long 1D binary sequences with the property of **directional uniqueness** in all sub-strings of a fixed length are pre-generated using an incremental bit sampling algorithm.
+2. A compact reverse lookup index is generated from the sequence for fast decoding of positions from sub-strings.
+3. The floor pattern consists of the XOR outer product of the binary vector/sequence with itself.
+#### Decoding Pipeline
+1. The image is de-rotated to align rows and columns to the nearest 90 degrees using a fast gradient averaging algorithm.
+2. A hyper-sharpening convolutional filter is applied to reduce blur and uneven lighting effects, followed by otsu thresholding onto a binary matrix.
+3. A noise resilient clustering algorithm is used to perform binary matrix factorization to extract 1D row and column codes.
+4. The row and column codes are individually scaled/down-sampled to various bit lengths, then scanned for the location with the longest matching code using the reverse lookup index.
+5. The match location is filtered/rejected based on match size, bit errors during factorization and down-sampling, and distance from last confirmed position.
+#### Visual Odometry In Parallel
+1. FFT based Phase Correlation is performed on the stream of de-rotated frames to obtain pixel translation.
+2. Neighboring peaks based Subpixel Registration is used to refine translation estimates.
+3. Translations are rotated and scaled using estimates from the current frame and accumulated until a new location match is confirmed.
+
+![code_map_sim.png](https://github.com/wzli/CodeMapLocalization/wiki/images/code_map_sim.png)
+*Example of Decoding Pipeline in Simulation*
 
 ## Frequently Asked Questions
 
