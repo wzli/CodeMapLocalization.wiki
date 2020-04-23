@@ -20,9 +20,10 @@ The structure of the 2D pattern is primarily inspired from a method by [Brucksti
 | 1 |   | 0 | 1 | 1 | 0 |
 | 0 |   | 1 | 0 | 0 | 1 |
 
-This mapping provides a simple and efficient way to convert between 1D sequences and 2D patterns while preserving the uniqueness property necessary for localization. The massive benefit is that the problem of decoding a 2D pattern is reduced to separate 1D problems for each axis, which is individually much simpler. With this scheme, 2^2*n* positions can be decoded from a (*n* x *n*)-bit block, which is much less than the theoretical maximum density, but allows for error correction via redundancy across rows and columns. However since the XOR operator is only invert-able up to a parity, 2D to 1D conversion leaves the ambiguity of whether the resultant 1D codes are bit-wise inverted. This will later be addressed by extending the uniqueness property of source sequence to bit-wise inversions as well. 
+This mapping provides a simple and efficient way to convert between 1D sequences and 2D patterns while preserving the uniqueness property necessary for localization. The massive benefit is that the problem of decoding a 2D pattern is reduced to separate 1D problems for each axis, which is individually much simpler. With this scheme, 2^2*n* positions can be decoded from a (*n* x *n*)-bit block, which is much less than the theoretical maximum density, but allows for error correction via redundancy across rows and columns. However since the XOR operator is only invert-able up to a parity, 2D to 1D conversion leaves the ambiguity of whether the resultant 1D codes are bit-wise inverted. This will later be addressed by extending the uniqueness property of the source sequence to bit-wise inversions as well. 
 
-### Matrix Factorization
+### XOR Binary Matrix Factorization
+To convert obtain 1D codes from a 2D block created as detailed above. The simplest way, is to  
 
 Decoding
 Another benefit the XOR operation used in decoding is fast.
