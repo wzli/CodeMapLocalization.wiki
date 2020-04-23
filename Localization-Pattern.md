@@ -10,7 +10,7 @@ In the 1-D case, a valid positioning sequence can be defined as any string where
 A 2D generalization also exists called the [De Bruijn Torus](https://en.wikipedia.org/wiki/De_Bruijn_torus), which are of size 2^(*n*^2) and densely contain every matrix of size *n* x *n* uniquely. It would seem that this makes the ideal basis for a 2D positioning pattern, but in practice, there are no known algorithm to efficiently decode them. Another shortcoming is that because the pattern is maximally dense, it has no buffer to detect or correct decoding errors, since every single bit flip will map to another position.
 
 ### 1D Separable Pattern
-The structure of the 2D is pattern primarily inspired from method by [Bruckstien et al](https://www.researchgate.net/publication/51966183_Simple_and_Robust_Binary_Self-Location_Patterns), where the outer product of two 1D sequences are taken using XOR as the composition operator. For example: 
+The structure of the 2D pattern is primarily inspired from method by [Bruckstien et al](https://www.researchgate.net/publication/51966183_Simple_and_Robust_Binary_Self-Location_Patterns), where the outer product of two 1D sequences are taken using XOR as the composition operator. For example: 
 |   |   |   |   |   |   |
 |---|---|---|---|---|---|
 |   |   | 1 | 0 | 0 | 1 |
