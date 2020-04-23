@@ -5,13 +5,12 @@ Although a visual pattern may consist of any set of symbols (such micro-dots of 
 For a pattern to be usable for positioning, the minimum requirement is that every local window of that pattern must be unique, otherwise the mapping from local pattern to position will not be 1-to-1 leading to ambiguities.
 
 ### De Bruijn Sequences
-In the 1-D case, a valid positioning sequence can be defined as any string where every substring of length *n* is unique. The longest of such strings for a given code length *n* is called [De Bruijn Sequences](https://en.wikipedia.org/wiki/De_Bruijn_sequence), which are cyclic sequences of length 2^*n* that contain every possible code as substring once. There exist various methods to construct De Bruijn Sequences that will not be detailed here. The significant takeaway is that 2^*n* is established as the theoretical maximum number of positions that can be decoded from a *n*-bit code.
+In the 1-D case, a valid positioning sequence can be defined as any string where every substring of length *n* is unique. The longest of such strings for a given code length *n* are called [De Bruijn Sequences](https://en.wikipedia.org/wiki/De_Bruijn_sequence), which are cyclic sequences of length 2^*n* that contain every possible code as substring once. There exist various methods to construct De Bruijn Sequences that will not be detailed here. The significant takeaway is that 2^*n* is established as the theoretical maximum number of positions that can be decoded from a *n*-bit code.
 
-A 2D generalization also exists called the [De bruijn Torus](https://en.wikipedia.org/wiki/De_Bruijn_torus), which are of size (2^*n*)(2^*n*) and densely contain every matrix of size *n* x *n* uniquely. It would seem that this makes the ideal basis for a 2D positioning pattern, but in practice, there is no known algorithm to efficiently decode it. Another shortcoming is that because the pattern is maximally dense, it has no buffer to detect or correct decoding errors, since every single bit flip will map to another position.
+A 2D generalization also exists called the [De Bruijn Torus](https://en.wikipedia.org/wiki/De_Bruijn_torus), which are of size (2^*n*)(2^*n*) and densely contain every matrix of size *n* x *n* uniquely. It would seem that this makes the ideal basis for a 2D positioning pattern, but in practice, there are no known algorithm to efficiently decode them. Another shortcoming is that because the pattern is maximally dense, it has no buffer to detect or correct decoding errors, since every single bit flip will map to another position.
 
 ### 1D Separable Pattern
-The structure of the 2D is pattern primarily inspired by a method detailed by [Bruckstien et al](https://www.researchgate.net/publication/51966183_Simple_and_Robust_Binary_Self-Location_Patterns), where the outer product of two 1D sequences are taken using XOR as the composition operator.
-For example: 
+The structure of the 2D is pattern primarily inspired from method by [Bruckstien et al](https://www.researchgate.net/publication/51966183_Simple_and_Robust_Binary_Self-Location_Patterns), where the outer product of two 1D sequences are taken using XOR as the composition operator. For example: 
 |   |   |   |   |   |   |
 |---|---|---|---|---|---|
 |   |   | 1 | 0 | 0 | 1 |
@@ -20,3 +19,17 @@ For example:
 | 0 |   | 1 | 0 | 0 | 1 |
 | 1 |   | 0 | 1 | 1 | 0 |
 | 0 |   | 1 | 0 | 0 | 1 |
+
+This mapping provides a simple and efficient way to convert between 1D sequences and 2D patterns while preserving the uniqueness property necessary for localization. The massive benefit is that the problem of decoding a 2D pattern is reduced to separate 1D problems for each axis, which is individually much simpler. With this scheme, 2^(*n* + 1) positions can be decoded from a (*n* x *n*)-bit block, which is less than the theoretical maximum density (proportional to the square root), but allows for error correction via redundancy across rows and columns. However since the XOR operator is only invert-able up to a parity, 2D to 1D conversion leaves the ambiguity of whether the resultant 1D codes are bit-wise inverted. This will later be addressed by extending the uniqueness property of source sequence to bit-wise inversions as well. 
+
+### Matrix Factorization
+
+Decoding
+Another benefit the XOR operation used in decoding is fast.
+
+
+
+However, parity information is lost.
+
+Decode is trivial, 
+To decode, any pair of row or column is. 
