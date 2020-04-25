@@ -46,4 +46,6 @@ It is established from previous sections that the underlying 1D localization seq
 2. If a substring of *n*-bits exists, then the bitwise complement of that substring does not exist.
    - To resolve the ambiguity of parity resulting from XOR binary matrix factorization.
 3. If a substring of *n*-bits exists, then the bitwise reversal of that substring does not exist.
-   - To determine the direction that code is read from. (ie if the camera rotated by 180 degrees)
+   - To determine the direction the code is read from. (ie if the camera rotated by 180 degrees)
+
+Another potential property to consider is the uniqueness of a substring at different scales in order to determine distance between camera and floor pattern. However, this is highly complicated since substrings of all lengths must be considered. The method used for scale estimation in actual implementation is instead based on statistically comparing the amount of bit errors when decoding the input scaled to various lengths.
