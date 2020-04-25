@@ -38,3 +38,12 @@ An even lower level problem is that knowing which way is up/down/left/right is r
 Usually other visual codes have markers external to the binary encoding that indicate the correct direction, for example the large position markers on 3 corners of a QR code. This approach of marking 3 corners is obviously unsuited for a continuous sliding-window code where there are no boundaries. Another possible solution is to scatter markers akin to small arrows across the whole pattern at a density that ensures every sliding window of a fixed size contains at least one marker. This has the downside of requiring higher image resolutions and more processing to robustly recognize the marker as well as obscuring the background binary code.
 
 The more elegant solution that is implemented instead, is to embed directionality into the underlying binary sequence itself, allowing the direction of the bit pattern to be decoded along with the position. This is done by extending the uniqueness property of the 1D sequence to bitwise reversals as well. For example, by ensuring if substring `001` exists, then `100` does not, and later when querying for `100` fails, the bitwise reversal is attempted instead, thereby returning the position of `001` with the knowledge that the input sequence is reversed. It is then possible to infer the correct quadrant of rotation from the direction of the sequences corresponding to each axis.
+
+### Sequence Generation
+It is established from previous sections that the underlying 1D localization sequence is required to satisfy the following properties:
+1. Every substring of *n*-bits is unique.
+   - Such that each code corresponds to a single position.
+2. If a substring of *n*-bits exists, then the bitwise complement of that substring does not exist.
+   - To resolve the ambiguity of parity resulting from XOR binary matrix factorization.
+3. If a substring of *n*-bits exists, then the bitwise reversal of that substring does not exist.
+   - To determine the direction that code is read from. (ie if the camera rotated by 180 degrees)
