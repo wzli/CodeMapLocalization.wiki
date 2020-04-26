@@ -1,6 +1,6 @@
 Code Map Localization is an indoor 2D localization system that decodes floor printed binary patterns to achieve robust and accurate global positioning. The algorithm is designed to run in real-time under tight resource constraints (IE embedded micro-controllers), and works with image sensors as low as 20x20 pixels in resolution.
 
-![rover.png](https://github.com/wzli/CodeMapLocalization/wiki/images/rover.png)
+![rover.png](https://github.com/wzli/CodeMapLocalization/wiki/images/rover.jpg)
 
 ### Currently supports:
 - USB cameras
