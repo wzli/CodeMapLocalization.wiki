@@ -40,14 +40,14 @@ See [Comparing Indoor Localization Systems](https://github.com/wzli/CodeMapLocal
   - Visual odometry requires some overlap between successive frames, which decreases with movement speed.
 
 ## How it works
-See implementation details, in brief:
+See [Localization Pattern](https://github.com/wzli/CodeMapLocalization/wiki/Localization-Pattern) implementation details, in brief:
 #### Code Sequence Generation
 1. Long 1D binary sequences with the property of **directional uniqueness** in all sub-strings of a fixed length are pre-generated using an incremental bit sampling algorithm.
 2. A compact reverse lookup index is generated from the sequence for fast decoding of positions from sub-strings.
 3. The floor pattern consists of the XOR outer product of the binary vector/sequence with itself.
 #### Decoding Pipeline
 1. The image is de-rotated to align rows and columns to the nearest 90 degrees using a fast gradient averaging algorithm.
-2. A hyper-sharpening convolutional filter is applied to reduce blur and uneven lighting effects, followed by otsu thresholding onto a binary matrix.
+2. A hyper-sharpening convolutional filter is applied to reduce blur and uneven lighting effects, followed by Otsu thresholding onto a binary matrix.
 3. A noise resilient clustering algorithm is used to perform binary matrix factorization to extract 1D row and column codes.
 4. The row and column codes are individually scaled/down-sampled to various bit lengths, then scanned for the location with the longest matching code using the reverse lookup index.
 5. The match location is filtered/rejected based on match size, bit errors during factorization and down-sampling, and distance from last confirmed position.
