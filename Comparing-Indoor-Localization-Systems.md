@@ -33,7 +33,8 @@
 
 ## Ultra Wide Band (UWB)
 - inaccurate
-- requires beacon locations
+- requires accurate beacon locations
+- systems are not portable countries to do differing wireless spectrum regulations.
 
 ## Eye in sky camera
 - cheap
