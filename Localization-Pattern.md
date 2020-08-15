@@ -39,7 +39,7 @@ Usually other visual codes have markers external to the binary encoding that ind
 
 The more elegant solution that is implemented instead, is to embed directionality into the underlying binary sequence itself, allowing the direction of the bit pattern to be decoded along with the position. This is done by extending the uniqueness property of the 1D sequence to bitwise reversals as well. For example, by ensuring if substring `001` exists, then `100` does not, and later when querying for `100` fails, the bitwise reversal is attempted instead, thereby returning the position of `001` with the knowledge that the input sequence is reversed. It is then possible to infer the correct quadrant of rotation from the direction of the sequences corresponding to each axis.
 
-### Sequence Generation
+### Sequence Required Properties
 It is established from previous sections that the underlying 1D localization sequence is required to satisfy the following properties:
 1. Every substring of *n*-bits is unique.
    - Such that each code corresponds to a single position.
@@ -49,3 +49,19 @@ It is established from previous sections that the underlying 1D localization seq
    - To determine the direction the code is read from. (ie if the camera rotated by 180 degrees)
 
 Another potential property to consider is the uniqueness of a substring at different scales in order to determine distance between camera and floor pattern. However, this is highly complicated since substrings of all lengths must be considered. The method used for scale estimation in actual implementation is instead based on statistically comparing the amount of bit errors when decoding the input scaled to various lengths.
+
+### Sequence Generation
+With the required properties defined, the next question is how to find such a sequence. There are no known algorithms in literature that addresses this, particularly the *directional* property as defined above (please contact author if reader knows otherwise). So we are left to design one, from an engineering approach rather than a theoretical approach, since the concern is for practical application.
+
+The method takes inspiration from generators of a related class of sequences called [Maximum Length Sequences (MLS)](https://en.wikipedia.org/wiki/Maximum_length_sequence).
+
+
+Search space is too large to even keep track of all the paths already visited. So instead a randomized approach is taken to sample the search space without memory.
+
+### Sequence Decoding
+Ideally, the sequence comes with an efficient decoding method as well.
+But since finding a sequence is hard enough, and is done via search methods
+
+Inspiration from MLS sequences.
+
+The problem is, the uniqueness property -> Pseudo random sequence. And if something is random, there is no reversible process, if something is pseudo random, then reversing the process is considered computationally infeasible. 
