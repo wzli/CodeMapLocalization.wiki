@@ -5,3 +5,4 @@ Estimating orientation with respect to the floor plane is not trivial. Typically
 Even if the correct perspective/orientation/homography was provided by an oracle. To undo the perspective transform requires the source image to be of sufficient resolution in the first place.
 
 ## Scale search
+- relatively cheap in 1D, even for exhaustive search.
