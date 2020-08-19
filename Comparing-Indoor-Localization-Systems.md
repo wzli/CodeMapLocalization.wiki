@@ -11,7 +11,7 @@
   - More reliable industrial grade LiDAR sensors cost several thousand dollars each. For example Hokuyo Range finders.
   - Off the shelf integrated systems for localization relying on LiDAR often cost tens of thousands of dollars each.
 - High processing requirements. Most available LiDAR-SLAM systems require a dedicated computer and runs on CPU.
-- No global reference
+- No global reference.
   - Localization errors inevitably accumulate along with odometry drift. 
   - Most systems can mitigate odometry drift from bundle adjustments and loop closure techniques only to an extent. 
   - Environments with repetitive features generate many false positives.
