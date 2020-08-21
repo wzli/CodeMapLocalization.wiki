@@ -1,4 +1,4 @@
-Code Map Localization is an indoor 2D localization system that decodes floor printed binary patterns to achieve robust and accurate global positioning. The algorithm is designed to run in real-time under tight resource constraints (IE embedded micro-controllers), and works with image sensors as low as 20x20 pixels in resolution.
+Code Map Localization is an indoor 2D localization system that decodes floor printed binary patterns to achieve robust and accurate global positioning. The algorithm is designed to run in real-time under tight resource constraints (e.g. embedded micro-controllers), and works with image sensors as low as 20x20 pixels in resolution.
 
 ![rover.png](https://github.com/wzli/CodeMapLocalization/wiki/images/rover.jpg)
 
@@ -62,7 +62,7 @@ See [Localization Pattern](https://github.com/wzli/CodeMapLocalization/wiki/Loca
 ## Frequently Asked Questions
 
 ### How large of an area can the system cover?
-Coverage area depends on block size of the code used, which is configurable according to camera sensor quality and image processing resources. For reference, currently a block of 20x20 bits (containing up to ~20% random bit errors) can decode about 50,000 positions per axis, which translates to 50m by 50m if every bit is printed at 1mm (IE millimeter accuracy)
+Coverage area depends on block size of the code used, which is configurable according to camera sensor quality and image processing resources. For reference, currently a block of 20x20 bits (containing up to ~20% random bit errors) can decode about 50,000 positions per axis, which translates to 50m by 50m if every bit is printed at 1mm (i.e. millimeter accuracy)
 
 ### What makes this better than similar visual pattern based systems/algorithms that already exist?
 1. It is free and open-source.
@@ -74,7 +74,7 @@ Coverage area depends on block size of the code used, which is configurable acco
 ### How is this different from putting QR codes on the floor?
 1. Each QR code occupies a distinct non-overlapping area. Code Map is a continuous positioning pattern where every sliding window block of bits decode to a unique position. This allows for much higher resolution in position.
 2. QR codes have dedicated locator patterns in the corners to distinguish itself within an image. Code Map assumes the majority of the image is the code and only ignores sections that fail to decode.
-3. Code Map was designed to be decoded many times per second (IE 50Hz) on a micro-controller. Hence the image processing pipeline is optimized to extract codes with very low image resolution requirements.
+3. Code Map was designed to be decoded many times per second (e.g. 50Hz) on a micro-controller. Hence the image processing pipeline is optimized to extract codes with very low image resolution requirements.
 4. QR codes use Reed-Solomon for error correction, Code map uses XOR binary matrix factorization (which is much more lightweight but is specific to extracting 1D vectors from 2D blocks).
 
 ### How far does the camera have to be from the floor pattern?
