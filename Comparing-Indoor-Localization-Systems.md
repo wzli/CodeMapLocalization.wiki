@@ -44,3 +44,5 @@
 - limited area
 - sensitive to ambient conditions
 - require calibration
+
+## AR codes
